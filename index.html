@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>석사논문 노션 템플릿</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: #E8E6E0;
+    --text-primary: #1A1917;
+    --text-secondary: #706C65;
+    --text-muted: #9B9690;
+    --accent: #2D6A4F;
+    --accent-light: #D8EDDF;
+    --accent-mid: #74C69D;
+    --warn: #E76F51;
+    --warn-light: #FDE8E2;
+    --yellow: #E9C46A;
+    --yellow-light: #FDF6E3;
+    --sidebar-w: 220px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: #EFEDE8;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-header {
+    padding: 0 16px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .workspace-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-icon {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: white;
+  }
+
+  .nav-section {
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .nav-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 8px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.15s;
+    user-select: none;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.05); }
+  .nav-item.active {
+    background: var(--surface);
+    color: var(--text-primary);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .nav-icon { font-size: 14px; width: 18px; text-align: center; }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .page {
+    display: none;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 60px 80px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+
+  .page-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .card-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .card-sub {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .progress-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .progress-pct {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .progress-bar-bg {
+    background: var(--bg);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-mid), var(--accent));
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-chapters {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chap-chip {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+
+  .chap-done { background: var(--accent-light); color: var(--accent); }
+  .chap-wip { background: var(--yellow-light); color: #B07D00; }
+  .chap-todo { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* ── CHAPTER ROWS ── */
+  .chapter-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .chapter-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 90px 70px 80px 70px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+    font-size: 13px;
+  }
+
+  .chapter-row:last-child { border-bottom: none; }
+  .chapter-row:hover { background: var(--bg); }
+
+  .chapter-row.header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--bg);
+    cursor: default;
+  }
+
+  .chapter-row.header:hover { background: var(--bg); }
+
+  .status-badge {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .s-done { background: var(--accent-light); color: var(--accent); }
+  .s-wip { background: var(--yellow-light); color: #B07D00; }
+  .s-review { background: #E8F4FD; color: #1A6FA0; }
+  .s-todo { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .mini-bar {
+    background: var(--bg);
+    border-radius: 99px;
+    height: 5px;
+    overflow: hidden;
+    width: 60px;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent-mid);
+  }
+
+  /* ── DEADLINE CARDS ── */
+  .deadline-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .deadline-row:last-child { border-bottom: none; }
+
+  .d-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .d-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .d-urgent { background: var(--warn); }
+  .d-soon { background: var(--yellow); }
+  .d-normal { background: var(--accent-mid); }
+
+  .d-label { flex: 1; color: var(--text-primary); }
+  .d-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+
+  /* ── LIT DB TABLE ── */
+  .lit-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .lit-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 60px 90px 100px 80px;
+    gap: 12px;
+    padding: 11px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .lit-row:last-child { border-bottom: none; }
+  .lit-row:hover { background: var(--bg); }
+
+  .lit-row.header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--bg);
+    cursor: default;
+  }
+
+  .lit-row.header:hover { background: var(--bg); }
+
+  .lit-title {
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lit-author { color: var(--text-secondary); }
+  .lit-year { color: var(--text-muted); }
+
+  .read-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .r-done { background: var(--accent-light); color: var(--accent); }
+  .r-wip { background: var(--yellow-light); color: #B07D00; }
+  .r-todo { color: var(--text-muted); }
+
+  .keyword-chip {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .tl-months {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .tl-month {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-align: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tl-month.now {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+  }
+
+  .tl-lane {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .tl-name {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    text-align: right;
+    padding-right: 10px;
+  }
+
+  .tl-bar-container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    height: 20px;
+  }
+
+  .tl-seg {
+    border-radius: 3px;
+    height: 100%;
+  }
+
+  .tl-empty { }
+  .tl-fill-done { background: var(--accent-light); border: 1px solid var(--accent-mid); }
+  .tl-fill-wip { background: var(--yellow-light); border: 1px solid var(--yellow); }
+  .tl-fill-todo { background: var(--bg); border: 1px solid var(--border); }
+
+  /* ── STRUCTURE TREE ── */
+  .tree {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+
+  .tree-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    cursor: pointer;
+    transition: color 0.12s;
+  }
+
+  .tree-node:hover .tree-label { color: var(--accent); }
+
+  .tree-connector {
+    font-size: 12px;
+    color: var(--border);
+    width: 16px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .tree-label {
+    font-size: 13px;
+    color: var(--text-primary);
+    transition: color 0.12s;
+  }
+
+  .tree-sub { padding-left: 26px; }
+
+  .tree-sub .tree-label {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .tree-badge {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-left: 6px;
+    font-weight: 500;
+  }
+
+  /* ── MEETING LOG ── */
+  .meeting-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+
+  .meeting-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .meeting-date {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .meeting-type {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .meeting-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+  }
+
+  .meeting-body {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLBAR ── */
+  .main::-webkit-scrollbar { width: 5px; }
+  .main::-webkit-scrollbar-track { background: transparent; }
+  .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .page { padding: 32px 24px 60px; }
+    .card-grid-4 { grid-template-columns: 1fr 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .chapter-row { grid-template-columns: 1fr 80px; }
+    .chapter-row > *:nth-child(n+3):not(:nth-child(2)) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="workspace-name">
+      <div class="workspace-icon">논</div>
+      석사논문 워크스페이스
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-item active" onclick="showPage('dashboard')">
+      <span class="nav-icon">🏠</span> 대시보드
+    </div>
+    <div class="nav-item" onclick="showPage('progress')">
+      <span class="nav-icon">📊</span> 논문 진행 상황
+    </div>
+    <div class="nav-item" onclick="showPage('structure')">
+      <span class="nav-icon">📐</span> 논문 구조
+    </div>
+    <div class="nav-item" onclick="showPage('literature')">
+      <span class="nav-icon">📚</span> 선행연구 DB
+    </div>
+    <div class="nav-item" onclick="showPage('schedule')">
+      <span class="nav-icon">📅</span> 일정 관리
+    </div>
+  </div>
+
+  <div class="nav-section" style="margin-top:8px;">
+    <div class="nav-label">메모</div>
+    <div class="nav-item" onclick="showPage('meetings')">
+      <span class="nav-icon">💬</span> 지도교수 미팅
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ① 대시보드 -->
+  <div class="page active" id="dashboard">
+    <span class="page-emoji">🎓</span>
+    <h1 class="page-title">석사논문 대시보드</h1>
+    <p class="page-subtitle">도시재생 정책에서의 주민 참여 메커니즘 연구 &nbsp;·&nbsp; 2025–2026</p>
+
+    <!-- 진행률 바 -->
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <div>
+          <div class="progress-title">전체 논문 진행률</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">최종 제출 D-127 &nbsp;·&nbsp; 2026년 7월 3일</div>
+        </div>
+        <div class="progress-pct" id="pct-text">0%</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="main-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-chapters">
+        <span class="chap-chip chap-done">✓ 1장 서론</span>
+        <span class="chap-chip chap-done">✓ 2장 이론적 배경</span>
+        <span class="chap-chip chap-wip">→ 3장 연구방법론</span>
+        <span class="chap-chip chap-todo">4장 분석결과</span>
+        <span class="chap-chip chap-todo">5장 결론</span>
+      </div>
+    </div>
+
+    <!-- 수치 카드 -->
+    <div class="card-grid card-grid-4" style="margin-bottom:28px;">
+      <div class="card">
+        <div class="card-label">작성 분량</div>
+        <div class="card-value">12,400</div>
+        <div class="card-sub">목표 25,000자</div>
+      </div>
+      <div class="card">
+        <div class="card-label">정리된 선행연구</div>
+        <div class="card-value">34</div>
+        <div class="card-sub">미검토 8편 남음</div>
+      </div>
+      <div class="card">
+        <div class="card-label">완료 챕터</div>
+        <div class="card-value">2 / 5</div>
+        <div class="card-sub">3장 진행 중</div>
+      </div>
+      <div class="card">
+        <div class="card-label">남은 마일스톤</div>
+        <div class="card-value">6</div>
+        <div class="card-sub">이번 주 1개 마감</div>
+      </div>
+    </div>
+
+    <!-- 이번 주 마감 -->
+    <div class="section-title">이번 주 마감</div>
+    <div class="card" style="margin-bottom:28px;">
+      <div class="deadline-row">
+        <div class="d-date">3월 7일 금</div>
+        <div class="d-dot d-urgent"></div>
+        <div class="d-label">3장 연구방법론 초안 제출</div>
+        <div class="d-tag">3장</div>
+      </div>
+      <div class="deadline-row">
+        <div class="d-date">3월 10일 월</div>
+        <div class="d-dot d-soon"></div>
+        <div class="d-label">지도교수 정기 미팅</div>
+        <div class="d-tag">미팅</div>
+      </div>
+      <div class="deadline-row">
+        <div class="d-date">3월 14일 금</div>
+        <div class="d-dot d-normal"></div>
+        <div class="d-label">선행연구 문헌 8편 정리 완료</div>
+        <div class="d-tag">문헌</div>
+      </div>
+    </div>
+
+    <!-- 최근 업데이트 -->
+    <div class="section-title">최근 작업</div>
+    <div class="card">
+      <div class="deadline-row">
+        <div class="d-date" style="width:80px;">오늘</div>
+        <div class="d-label" style="font-size:12.5px;">3장 §3.2 사례분석 방법 초안 2,100자 작성</div>
+      </div>
+      <div class="deadline-row">
+        <div class="d-date" style="width:80px;">3월 2일</div>
+        <div class="d-label" style="font-size:12.5px;">Kim & Lee (2023) 선행연구 정리 완료</div>
+      </div>
+      <div class="deadline-row">
+        <div class="d-date" style="width:80px;">2월 27일</div>
+        <div class="d-label" style="font-size:12.5px;">2장 최종 수정 완료, 지도교수 승인</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 논문 진행 상황 -->
+  <div class="page" id="progress">
+    <span class="page-emoji">📊</span>
+    <h1 class="page-title">논문 진행 상황</h1>
+    <p class="page-subtitle">챕터별 작성 현황 및 분량 트래킹</p>
+
+    <div class="section-title">챕터별 현황</div>
+    <div class="chapter-list">
+      <div class="chapter-row header">
+        <div></div>
+        <div>챕터</div>
+        <div>상태</div>
+        <div>목표</div>
+        <div>진행률</div>
+        <div>마감</div>
+      </div>
+      <div class="chapter-row">
+        <div>📄</div>
+        <div><strong>1장</strong> 서론</div>
+        <div><span class="status-badge s-done">완료</span></div>
+        <div style="color:var(--text-muted);">4,000자</div>
+        <div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:100%;background:var(--accent);"></div></div>
+        </div>
+        <div style="color:var(--text-muted);font-size:12px;">1월 20일</div>
+      </div>
+      <div class="chapter-row">
+        <div>📄</div>
+        <div><strong>2장</strong> 이론적 배경</div>
+        <div><span class="status-badge s-done">완료</span></div>
+        <div style="color:var(--text-muted);">6,000자</div>
+        <div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:100%;background:var(--accent);"></div></div>
+        </div>
+        <div style="color:var(--text-muted);font-size:12px;">2월 27일</div>
+      </div>
+      <div class="chapter-row">
+        <div>✍️</div>
+        <div><strong>3장</strong> 연구방법론</div>
+        <div><span class="status-badge s-wip">작성 중</span></div>
+        <div style="color:var(--text-muted);">5,000자</div>
+        <div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:44%;background:var(--yellow);"></div></div>
+        </div>
+        <div style="color:var(--warn);font-size:12px;font-weight:500;">3월 7일</div>
+      </div>
+      <div class="chapter-row">
+        <div>⬜</div>
+        <div><strong>4장</strong> 분석 결과</div>
+        <div><span class="status-badge s-todo">미시작</span></div>
+        <div style="color:var(--text-muted);">7,000자</div>
+        <div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:0%;"></div></div>
+        </div>
+        <div style="color:var(--text-muted);font-size:12px;">5월 15일</div>
+      </div>
+      <div class="chapter-row">
+        <div>⬜</div>
+        <div><strong>5장</strong> 결론 및 제언</div>
+        <div><span class="status-badge s-todo">미시작</span></div>
+        <div style="color:var(--text-muted);">3,000자</div>
+        <div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:0%;"></div></div>
+        </div>
+        <div style="color:var(--text-muted);font-size:12px;">6월 20일</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">챕터 상세 — 3장 연구방법론</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:13px;font-weight:500;">§3.1 연구 설계</span>
+        <span class="status-badge s-done">완료</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:13px;font-weight:500;">§3.2 사례 선정 기준</span>
+        <span class="status-badge s-wip">작성 중</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:13px;font-weight:500;">§3.3 데이터 수집 방법</span>
+        <span class="status-badge s-todo">미시작</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;font-weight:500;">§3.4 분석 프레임워크</span>
+        <span class="status-badge s-todo">미시작</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 논문 구조 -->
+  <div class="page" id="structure">
+    <span class="page-emoji">📐</span>
+    <h1 class="page-title">논문 구조</h1>
+    <p class="page-subtitle">전체 아웃라인 및 목차 구성</p>
+
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="section-title">목차 트리</div>
+        <div class="tree">
+          <div class="tree-node">
+            <div class="tree-connector">▶</div>
+            <div class="tree-label"><strong>1장</strong> 서론 <span class="tree-badge s-done chap-chip" style="font-size:10px;padding:1px 7px;">완료</span></div>
+          </div>
+          <div class="tree-sub">
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">1.1 연구 배경 및 목적</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">1.2 연구 범위 및 방법</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">1.3 논문의 구성</div></div>
+          </div>
+
+          <div class="tree-node" style="margin-top:8px;">
+            <div class="tree-connector">▶</div>
+            <div class="tree-label"><strong>2장</strong> 이론적 배경 <span class="tree-badge s-done chap-chip" style="font-size:10px;padding:1px 7px;">완료</span></div>
+          </div>
+          <div class="tree-sub">
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">2.1 도시재생의 개념과 유형</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">2.2 주민 참여 이론</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">2.3 선행연구 검토</div></div>
+          </div>
+
+          <div class="tree-node" style="margin-top:8px;">
+            <div class="tree-connector">▶</div>
+            <div class="tree-label"><strong>3장</strong> 연구방법론 <span class="chap-chip chap-wip" style="font-size:10px;padding:1px 7px;">작성 중</span></div>
+          </div>
+          <div class="tree-sub">
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">3.1 연구 설계</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">3.2 사례 선정 기준</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">3.3 데이터 수집 방법</div></div>
+            <div class="tree-node"><div class="tree-connector">└</div><div class="tree-label">3.4 분석 프레임워크</div></div>
+          </div>
+
+          <div class="tree-node" style="margin-top:8px;">
+            <div class="tree-connector">▶</div>
+            <div class="tree-label" style="color:var(--text-muted);"><strong>4장</strong> 분석 결과 <span class="chap-chip chap-todo" style="font-size:10px;padding:1px 7px;">미시작</span></div>
+          </div>
+          <div class="tree-node" style="margin-top:8px;">
+            <div class="tree-connector">▶</div>
+            <div class="tree-label" style="color:var(--text-muted);"><strong>5장</strong> 결론 및 제언 <span class="chap-chip chap-todo" style="font-size:10px;padding:1px 7px;">미시작</span></div>
+          </div>
+          <div class="tree-node" style="margin-top:8px;">
+            <div class="tree-connector">·</div>
+            <div class="tree-label" style="color:var(--text-muted);">참고문헌</div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-connector">·</div>
+            <div class="tree-label" style="color:var(--text-muted);">부록</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">분량 계획</div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-label">전체 목표 분량</div>
+          <div class="card-value">25,000자</div>
+          <div class="card-sub">현재 12,400자 작성 완료</div>
+        </div>
+
+        <div class="section-title" style="margin-top:20px;">핵심 키워드</div>
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="keyword-chip">도시재생</span>
+            <span class="keyword-chip">주민참여</span>
+            <span class="keyword-chip">거버넌스</span>
+            <span class="keyword-chip">공동체</span>
+            <span class="keyword-chip">젠트리피케이션</span>
+            <span class="keyword-chip">사례연구</span>
+            <span class="keyword-chip">질적연구</span>
+            <span class="keyword-chip">정책분석</span>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:20px;">논문 정보</div>
+        <div class="card">
+          <div class="deadline-row" style="padding:6px 0;">
+            <div style="width:70px;font-size:11px;color:var(--text-muted);">지도교수</div>
+            <div style="font-size:12.5px;">홍길동 교수</div>
+          </div>
+          <div class="deadline-row" style="padding:6px 0;">
+            <div style="width:70px;font-size:11px;color:var(--text-muted);">학과</div>
+            <div style="font-size:12.5px;">도시공학과</div>
+          </div>
+          <div class="deadline-row" style="padding:6px 0;">
+            <div style="width:70px;font-size:11px;color:var(--text-muted);">제출 예정</div>
+            <div style="font-size:12.5px;">2026년 7월 3일</div>
+          </div>
+          <div class="deadline-row" style="padding:6px 0;border:none;">
+            <div style="width:70px;font-size:11px;color:var(--text-muted);">인용 형식</div>
+            <div style="font-size:12.5px;">APA 7th</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 선행연구 DB -->
+  <div class="page" id="literature">
+    <span class="page-emoji">📚</span>
+    <h1 class="page-title">선행연구 데이터베이스</h1>
+    <p class="page-subtitle">총 34편 · 검토 완료 26 · 미검토 8</p>
+
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+      <span class="chap-chip chap-done" style="cursor:pointer;">전체 34</span>
+      <span class="chap-chip chap-done" style="cursor:pointer;">✓ 검토 완료 26</span>
+      <span class="chap-chip chap-wip" style="cursor:pointer;">→ 검토 중 3</span>
+      <span class="chap-chip chap-todo" style="cursor:pointer;">미검토 8</span>
+    </div>
+
+    <div class="lit-table">
+      <div class="lit-row header">
+        <div>제목</div>
+        <div>저자</div>
+        <div>연도</div>
+        <div>검토 상태</div>
+        <div>키워드</div>
+        <div>관련 챕터</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">도시재생 사업에서의 주민참여 과정 연구</div>
+        <div class="lit-author">김민수 외</div>
+        <div class="lit-year">2023</div>
+        <div><span class="read-chip r-done">검토 완료</span></div>
+        <div><span class="keyword-chip">도시재생</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">2장, 3장</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">Community Participation in Urban Renewal Policy</div>
+        <div class="lit-author">Lee & Park</div>
+        <div class="lit-year">2022</div>
+        <div><span class="read-chip r-done">검토 완료</span></div>
+        <div><span class="keyword-chip">거버넌스</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">2장</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">젠트리피케이션과 원주민 공동체 해체</div>
+        <div class="lit-author">박지영</div>
+        <div class="lit-year">2021</div>
+        <div><span class="read-chip r-done">검토 완료</span></div>
+        <div><span class="keyword-chip">젠트리피케이션</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">2장, 4장</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">Arnstein's Ladder of Participation Revisited</div>
+        <div class="lit-author">Smith, J.</div>
+        <div class="lit-year">2020</div>
+        <div><span class="read-chip r-wip">검토 중</span></div>
+        <div><span class="keyword-chip">참여이론</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">2장</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">서울형 도시재생 뉴딜사업 평가 연구</div>
+        <div class="lit-author">이하나 외</div>
+        <div class="lit-year">2023</div>
+        <div><span class="read-chip r-todo">미검토</span></div>
+        <div><span class="keyword-chip">정책분석</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">3장, 4장</div>
+      </div>
+      <div class="lit-row">
+        <div class="lit-title">Collaborative Governance and Civic Engagement</div>
+        <div class="lit-author">Brown & Wilson</div>
+        <div class="lit-year">2019</div>
+        <div><span class="read-chip r-todo">미검토</span></div>
+        <div><span class="keyword-chip">거버넌스</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">—</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;gap:10px;">
+      <div class="card" style="flex:1;">
+        <div class="card-label">챕터별 인용 현황</div>
+        <div style="margin-top:10px;">
+          <div class="deadline-row" style="padding:5px 0;">
+            <div style="width:80px;font-size:12px;color:var(--text-secondary);">2장</div>
+            <div class="mini-bar" style="width:80px;flex:none;"><div class="mini-bar-fill" style="width:85%;background:var(--accent);"></div></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-left:8px;">18편</div>
+          </div>
+          <div class="deadline-row" style="padding:5px 0;">
+            <div style="width:80px;font-size:12px;color:var(--text-secondary);">3장</div>
+            <div class="mini-bar" style="width:80px;flex:none;"><div class="mini-bar-fill" style="width:40%;background:var(--yellow);"></div></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-left:8px;">8편</div>
+          </div>
+          <div class="deadline-row" style="padding:5px 0;border:none;">
+            <div style="width:80px;font-size:12px;color:var(--text-secondary);">4장</div>
+            <div class="mini-bar" style="width:80px;flex:none;"><div class="mini-bar-fill" style="width:15%;background:var(--border);"></div></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-left:8px;">3편</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-label">연도별 분포</div>
+        <div style="display:flex;align-items:flex-end;gap:6px;margin-top:14px;height:48px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:22px;background:var(--border);border-radius:3px;height:14px;"></div>
+            <div style="font-size:10px;color:var(--text-muted);">~'19</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:22px;background:var(--accent-light);border:1px solid var(--accent-mid);border-radius:3px;height:22px;"></div>
+            <div style="font-size:10px;color:var(--text-muted);">'20</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:22px;background:var(--accent-light);border:1px solid var(--accent-mid);border-radius:3px;height:30px;"></div>
+            <div style="font-size:10px;color:var(--text-muted);">'21</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:22px;background:var(--accent-light);border:1px solid var(--accent-mid);border-radius:3px;height:26px;"></div>
+            <div style="font-size:10px;color:var(--text-muted);">'22</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:22px;background:var(--accent);border-radius:3px;height:44px;"></div>
+            <div style="font-size:10px;color:var(--text-muted);">'23</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 일정 관리 -->
+  <div class="page" id="schedule">
+    <span class="page-emoji">📅</span>
+    <h1 class="page-title">일정 관리</h1>
+    <p class="page-subtitle">마일스톤 타임라인 · 2025.12 – 2026.07</p>
+
+    <!-- 간트 타임라인 -->
+    <div class="section-title">논문 타임라인</div>
+    <div class="timeline" style="margin-bottom:28px;">
+      <div style="display:grid;grid-template-columns:90px 1fr;gap:10px;margin-bottom:12px;">
+        <div></div>
+        <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;">
+          <div class="tl-month">12월</div>
+          <div class="tl-month">1월</div>
+          <div class="tl-month">2월</div>
+          <div class="tl-month now">3월</div>
+          <div class="tl-month">4월</div>
+          <div class="tl-month">5월</div>
+          <div class="tl-month">6월</div>
+          <div class="tl-month">7월</div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">1장 서론</div>
+        <div class="tl-bar-container">
+          <div class="tl-seg tl-fill-done"></div>
+          <div class="tl-seg tl-fill-done"></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">2장 이론</div>
+        <div class="tl-bar-container">
+          <div></div>
+          <div class="tl-seg tl-fill-done"></div>
+          <div class="tl-seg tl-fill-done"></div>
+          <div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">3장 방법론</div>
+        <div class="tl-bar-container">
+          <div></div><div></div>
+          <div class="tl-seg tl-fill-done"></div>
+          <div class="tl-seg tl-fill-wip"></div>
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">선행연구</div>
+        <div class="tl-bar-container">
+          <div class="tl-seg tl-fill-done"></div>
+          <div class="tl-seg tl-fill-done"></div>
+          <div class="tl-seg tl-fill-wip"></div>
+          <div class="tl-seg tl-fill-wip"></div>
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">4장 분석</div>
+        <div class="tl-bar-container">
+          <div></div><div></div><div></div><div></div>
+          <div class="tl-seg tl-fill-todo"></div>
+          <div class="tl-seg tl-fill-todo"></div>
+          <div></div><div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">5장 결론</div>
+        <div class="tl-bar-container">
+          <div></div><div></div><div></div><div></div><div></div>
+          <div class="tl-seg tl-fill-todo"></div>
+          <div class="tl-seg tl-fill-todo"></div>
+          <div></div>
+        </div>
+      </div>
+      <div class="tl-lane">
+        <div class="tl-name">최종 제출</div>
+        <div class="tl-bar-container">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="tl-seg" style="background:var(--warn);border-radius:3px;"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+          <div style="width:10px;height:10px;border-radius:2px;background:var(--accent);"></div> 완료
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+          <div style="width:10px;height:10px;border-radius:2px;background:var(--yellow);"></div> 진행 중
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+          <div style="width:10px;height:10px;border-radius:2px;background:var(--bg);border:1px solid var(--border);"></div> 예정
+        </div>
+      </div>
+    </div>
+
+    <!-- 마일스톤 -->
+    <div class="section-title">전체 마일스톤</div>
+    <div class="chapter-list">
+      <div class="chapter-row header" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div>날짜</div>
+        <div>마일스톤</div>
+        <div>상태</div>
+        <div>챕터</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--text-muted);">1월 20일</div>
+        <div>1장 최종 완료</div>
+        <div><span class="status-badge s-done">완료</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">1장</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--text-muted);">2월 27일</div>
+        <div>2장 최종 완료 및 승인</div>
+        <div><span class="status-badge s-done">완료</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">2장</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--warn);font-weight:500;">3월 7일</div>
+        <div style="font-weight:500;">3장 초안 제출 ← 이번 주</div>
+        <div><span class="status-badge s-wip">진행 중</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">3장</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--text-muted);">3월 10일</div>
+        <div>지도교수 정기 미팅</div>
+        <div><span class="status-badge s-todo">예정</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">전체</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--text-muted);">5월 15일</div>
+        <div>4장 초안 완료</div>
+        <div><span class="status-badge s-todo">예정</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">4장</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--text-muted);">6월 20일</div>
+        <div>전체 초안 완성 및 검토</div>
+        <div><span class="status-badge s-todo">예정</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">전체</div>
+      </div>
+      <div class="chapter-row" style="grid-template-columns:80px 1fr 80px 70px;">
+        <div style="font-size:12px;color:var(--warn);font-weight:500;">7월 3일</div>
+        <div style="font-weight:500;">최종 논문 제출</div>
+        <div><span class="status-badge" style="background:var(--warn-light);color:var(--warn);">D-127</span></div>
+        <div style="font-size:12px;color:var(--text-muted);">전체</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ 지도교수 미팅 -->
+  <div class="page" id="meetings">
+    <span class="page-emoji">💬</span>
+    <h1 class="page-title">지도교수 미팅 로그</h1>
+    <p class="page-subtitle">총 8회 미팅 기록</p>
+
+    <div class="section-title">최근 미팅</div>
+    <div class="meeting-card">
+      <div class="meeting-meta">
+        <span class="meeting-date">2025년 2월 27일</span>
+        <span class="meeting-type">정기 미팅</span>
+      </div>
+      <div class="meeting-title">2장 검토 및 3장 방향 논의</div>
+      <div class="meeting-body">2장 이론적 배경 최종 승인. 아른슈타인 참여 사다리 이론을 좀 더 비판적으로 검토할 것을 요청. 3장에서 서울 성수동, 인천 배다리 두 사례를 중심으로 비교 사례연구 설계 진행하기로 결정.</div>
+    </div>
+    <div class="meeting-card">
+      <div class="meeting-meta">
+        <span class="meeting-date">2025년 2월 10일</span>
+        <span class="meeting-type">중간 점검</span>
+      </div>
+      <div class="meeting-title">2장 2차 수정본 검토</div>
+      <div class="meeting-body">거버넌스 이론 부분 보완 후 재제출 요청. 선행연구에서 국내 도시재생 정책 관련 최근 논문 추가 필요. 전반적인 방향성은 적절하다는 피드백.</div>
+    </div>
+    <div class="meeting-card">
+      <div class="meeting-meta">
+        <span class="meeting-date">2025년 1월 20일</span>
+        <span class="meeting-type">정기 미팅</span>
+      </div>
+      <div class="meeting-title">1장 승인 및 2장 착수</div>
+      <div class="meeting-body">1장 최종 승인. 연구 배경의 현황 데이터 최신화 권고. 2장에서 이론적 틀을 참여-거버넌스 이론으로 구체화하기로 합의.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <span style="font-size:12px;color:var(--text-muted);">+ 미팅 기록 추가</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // 페이지 전환
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // 진행률 바 애니메이션
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const bar = document.getElementById('main-bar');
+      const pct = document.getElementById('pct-text');
+      if (bar) {
+        bar.style.width = '49%';
+        let n = 0;
+        const timer = setInterval(() => {
+          n++;
+          if (pct) pct.textContent = n + '%';
+          if (n >= 49) clearInterval(timer);
+        }, 18);
+      }
+    }, 300);
+  });
+</script>
+</body>
+</html>
